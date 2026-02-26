@@ -31,7 +31,7 @@ import {
 import { UserAvatarProfile } from '@/components/user-avatar-profile';
 import { navItems } from '@/config/nav-config';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { useOrganization, useUser } from '@clerk/nextjs';
+// Clerk disabled temporarily in sidebar
 import { useFilteredNavItems } from '@/hooks/use-nav';
 import {
   IconBell,
@@ -51,8 +51,8 @@ import { OrgSwitcher } from '../org-switcher';
 export default function AppSidebar() {
   const pathname = usePathname();
   const { isOpen } = useMediaQuery();
-  const { user } = useUser();
-  const { organization } = useOrganization();
+  const user = null;
+  const organization = null;
   const router = useRouter();
   const filteredItems = useFilteredNavItems(navItems);
 
